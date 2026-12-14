@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#F7F9FC" />
+    <meta name="theme-color" content="#FFFFFF" />
     <meta name="description" content="일상에 기분 좋은 바람을 더하는 바람상점" />
     <title>바람상점 | 매일 곁에 두고 싶은 것들</title>
     <link rel="stylesheet" href="./style.css" />
     <script type="module" src="./app.js"></script>
   </head>
   <body>
-    <!-- 상단 고정 헤더 & 드롭다운 메가메뉴 (레퍼런스 1 스타일) -->
+    <!-- 상단 고정 헤더 & 드롭다운 메가메뉴 -->
     <header class="site-header">
       <div class="header-inner">
         <a class="wordmark" href="#home" aria-label="바람상점 홈">바람상점<span>.</span></a>
@@ -59,7 +59,10 @@
 
         <div class="header-actions">
           <button class="icon-btn" id="search-open-btn" type="button" aria-label="검색 열기">
-            🔍
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
           </button>
           <button class="cart-trigger" id="cart-open-btn" type="button" aria-label="장바구니 열기">
             장바구니 <span class="cart-count" id="cart-count">0</span>
@@ -179,7 +182,7 @@
         </div>
       </section>
 
-      <!-- 회사(상점) 소개 섹션 (레퍼런스 2 에디토리얼 2단 구조 반영) -->
+      <!-- 회사(상점) 소개 섹션 -->
       <section class="about-section" id="about" aria-labelledby="about-title">
         <div class="container">
           <div class="about-header">
@@ -192,7 +195,7 @@
             </div>
           </div>
 
-          <!-- 핵심 지표 카드 2단 (레퍼런스 2의 21M+ / $3B 카드 레이아웃 응용) -->
+          <!-- 핵심 지표 카드 2단 -->
           <div class="stat-cards">
             <div class="stat-card">
               <strong>3가지</strong>
