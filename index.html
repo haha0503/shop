@@ -1,70 +1,278 @@
 <!doctype html>
 <html lang="ko">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#F7FAFC">
-    <meta name="description" content="일상에 기분 좋은 바람을 더하는 바람상점">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F7F9FC" />
+    <meta name="description" content="일상에 기분 좋은 바람을 더하는 바람상점" />
     <title>바람상점 | 매일 곁에 두고 싶은 것들</title>
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./style.css" />
     <script type="module" src="./app.js"></script>
   </head>
   <body>
-    <div class="layout">
-      <!-- 왼쪽 고정 사이드바 (레퍼런스 10번처럼 세로 메뉴 배치) -->
-      <header class="site-header">
-        <div class="header-top">
-          <a class="wordmark" href="#home" aria-label="바람상점 홈">바람상점<span>.</span></a>
-          <p class="tagline">A little breeze<br>for your day.</p>
-          <nav class="site-nav" aria-label="주요 메뉴">
-            <a href="#home">소개</a>
-            <a href="#products">오늘의 물건</a>
-            <a href="#about">상점 이야기</a>
-          </nav>
+    <!-- 상단 고정 헤더 & 드롭다운 메가메뉴 (레퍼런스 1 스타일) -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="wordmark" href="#home" aria-label="바람상점 홈">바람상점<span>.</span></a>
+
+        <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+          <div class="nav-item has-dropdown">
+            <button class="nav-trigger" type="button" aria-expanded="false">
+              상품 <span class="chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="mega-dropdown">
+              <div class="mega-grid">
+                <a href="#products" class="mega-card" data-filter="전체">
+                  <span class="mega-icon">✦</span>
+                  <div>
+                    <strong>전체 물건</strong>
+                    <p>바람상점의 모든 셀렉션 보기</p>
+                  </div>
+                </a>
+                <a href="#products" class="mega-card" data-filter="테이블웨어">
+                  <span class="mega-icon">☕</span>
+                  <div>
+                    <strong>테이블웨어</strong>
+                    <p>식탁 위 고요한 온기를 더하는 기물</p>
+                  </div>
+                </a>
+                <a href="#products" class="mega-card" data-filter="패브릭">
+                  <span class="mega-icon">☁</span>
+                  <div>
+                    <strong>패브릭</strong>
+                    <p>손끝에 부드럽게 닿는 일상 소품</p>
+                  </div>
+                </a>
+                <a href="#products" class="mega-card" data-filter="문구">
+                  <span class="mega-icon">✎</span>
+                  <div>
+                    <strong>문구</strong>
+                    <p>생각을 차분히 적어 내려가는 도구</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+          <a href="#story-showcase" class="nav-link">큐레이션</a>
+          <a href="#about" class="nav-link">상점 이야기</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="icon-btn" id="search-open-btn" type="button" aria-label="검색 열기">
+            🔍
+          </button>
+          <button class="cart-trigger" id="cart-open-btn" type="button" aria-label="장바구니 열기">
+            장바구니 <span class="cart-count" id="cart-count">0</span>
+          </button>
+          <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false">
+            ☰
+          </button>
         </div>
+      </div>
 
-        <div class="header-bottom">
-          <a class="cart-link" href="#products" aria-label="장바구니, 0개">
-            장바구니 <span class="cart-count" aria-hidden="true">0</span>
-          </a>
-          <small class="copyright">© 2026 바람상점</small>
+      <!-- 상단 슬라이드 검색 바 -->
+      <div class="search-bar-panel" id="search-bar-panel" hidden>
+        <div class="search-bar-inner">
+          <input
+            type="search"
+            id="global-search-input"
+            placeholder="찾으시는 물건 이름이나 키워드를 입력하세요 (예: 머그컵, 노트)"
+            aria-label="상품 검색"
+          />
+          <button type="button" id="search-close-btn" class="text-btn">닫기</button>
         </div>
-      </header>
+      </div>
+    </header>
 
-      <!-- 오른쪽 메인 콘텐츠 영역 -->
-      <main id="home" class="main-content">
-        <section class="hero" aria-label="바람상점 소개">
-          <p class="eyebrow">A LITTLE BREEZE FOR YOUR DAY</p>
-          <h1>매일의 작은 순간을<br>다정하게 채워 줄 물건.</h1>
-          <p class="hero-description">
-            서두르지 않고 천천히 머물다 가는 하루를 위하여,<br>
-            오래 곁에 두고 싶은 사물들을 고릅니다.
-          </p>
-          <a class="hero-link" href="#products">오늘의 물건 보기 <span aria-hidden="true">↓</span></a>
-        </section>
+    <main id="home">
+      <!-- 히어로 + 넘어가는 표시(캐러셀 배너) -->
+      <section class="hero-section">
+        <div class="container">
+          <div class="hero-top">
+            <div class="hero-copy">
+              <p class="eyebrow">A LITTLE BREEZE FOR YOUR DAY</p>
+              <h1>매일의 작은 순간을<br />다정하게 채워 줄 물건.</h1>
+              <p class="hero-description">
+                서두르지 않고 천천히 머물다 가는 하루를 위하여,<br />
+                오래 곁에 두고 싶은 사물들을 고릅니다.
+              </p>
+              <div class="hero-cta-group">
+                <a class="btn-primary" href="#products">오늘의 물건 보기</a>
+                <a class="btn-secondary" href="#about">상점 이야기</a>
+              </div>
+            </div>
 
-        <section class="products-section" id="products" aria-labelledby="products-title">
-          <div class="section-heading">
+            <!-- 넘어가는 표시가 포함된 하이라이트 쇼케이스 카드 -->
+            <div class="showcase-slider" id="story-showcase" aria-roledescription="carousel" aria-label="추천 큐레이션">
+              <div class="slider-track" id="slider-track">
+                <article class="slide-card active">
+                  <div class="slide-visual gradient-1">
+                    <span class="slide-badge">CURATION 01</span>
+                    <h3>아침의 온기를 담은<br />블루 세라믹 머그</h3>
+                    <p>차분한 색감과 손에 감기는 부드러운 곡선</p>
+                  </div>
+                </article>
+                <article class="slide-card">
+                  <div class="slide-visual gradient-2">
+                    <span class="slide-badge">CURATION 02</span>
+                    <h3>가방 속 단정한 여백,<br />데일리 코튼 파우치</h3>
+                    <p>매일 들고 다니는 작은 물건들의 제자리</p>
+                  </div>
+                </article>
+                <article class="slide-card">
+                  <div class="slide-visual gradient-3">
+                    <span class="slide-badge">CURATION 03</span>
+                    <h3>스쳐 가는 생각을 붙잡는<br />바람결 무지 노트</h3>
+                    <p>부담 없이 펼치고 기록하는 180도 제본</p>
+                  </div>
+                </article>
+              </div>
+
+              <!-- 넘어가는 표시 컨트롤 (화살표 + 인디케이터 도트 + 진행 번호) -->
+              <div class="slider-controls">
+                <div class="slider-dots" id="slider-dots" role="tablist" aria-label="슬라이드 선택">
+                  <button type="button" class="dot active" data-index="0" aria-label="1번 슬라이드"></button>
+                  <button type="button" class="dot" data-index="1" aria-label="2번 슬라이드"></button>
+                  <button type="button" class="dot" data-index="2" aria-label="3번 슬라이드"></button>
+                </div>
+                <div class="slider-nav">
+                  <span class="slide-counter" id="slide-counter">01 / 03</span>
+                  <button type="button" class="arrow-btn" id="prev-slide" aria-label="이전 슬라이드">←</button>
+                  <button type="button" class="arrow-btn" id="next-slide" aria-label="다음 슬라이드">→</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 상품 목록 + 실시간 검색 및 카테고리 필터 -->
+      <section class="products-section" id="products" aria-labelledby="products-title">
+        <div class="container">
+          <div class="section-header-bar">
             <div>
               <p class="eyebrow">PICKED WITH CARE</p>
               <h2 id="products-title">오늘의 물건</h2>
             </div>
-            <p class="section-note">오래 곁에 두고 싶은 세 가지</p>
+
+            <div class="filter-toolbar">
+              <div class="category-pills" id="category-pills" role="tablist" aria-label="카테고리 필터">
+                <button type="button" class="pill active" data-category="전체">전체</button>
+                <button type="button" class="pill" data-category="테이블웨어">테이블웨어</button>
+                <button type="button" class="pill" data-category="패브릭">패브릭</button>
+                <button type="button" class="pill" data-category="문구">문구</button>
+              </div>
+              <div class="inline-search">
+                <input
+                  type="search"
+                  id="product-search-input"
+                  placeholder="상품 검색..."
+                  aria-label="상품 목록 내 검색"
+                />
+              </div>
+            </div>
           </div>
+
           <div class="product-grid" id="product-list" aria-live="polite">
             <p class="loading-message">상품을 불러오고 있어요...</p>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section class="about-section" id="about">
-          <p class="eyebrow">FROM OUR LITTLE SHOP</p>
-          <p>익숙한 하루에 작은 설렘을 더하는 물건,<br>바람상점에서 천천히 골라 보세요.</p>
-        </section>
+      <!-- 회사(상점) 소개 섹션 (레퍼런스 2 에디토리얼 2단 구조 반영) -->
+      <section class="about-section" id="about" aria-labelledby="about-title">
+        <div class="container">
+          <div class="about-header">
+            <span class="back-tag">← FROM OUR LITTLE SHOP</span>
+            <h2 id="about-title">바람상점은 일상의 속도를 늦추는<br />작고 단단한 사물을 만듭니다</h2>
+            <div class="meta-chips">
+              <span>브랜드 스토리</span>
+              <span>•</span>
+              <span>2026 에디션</span>
+            </div>
+          </div>
 
-        <footer class="site-footer">
-          <p>당신의 오늘에 가벼운 바람이 머물기를.</p>
-        </footer>
-      </main>
-    </div>
+          <!-- 핵심 지표 카드 2단 (레퍼런스 2의 21M+ / $3B 카드 레이아웃 응용) -->
+          <div class="stat-cards">
+            <div class="stat-card">
+              <strong>3가지</strong>
+              <span>계절마다 엄선한 시그니처 오브제</span>
+            </div>
+            <div class="stat-card">
+              <strong>100%</strong>
+              <span>오래 곁에 두고 쓸 수 있는 소재와 마감</span>
+            </div>
+          </div>
+
+          <!-- 좌측 요약 메타 + 우측 본문 스토리 그리드 -->
+          <div class="about-editorial-grid">
+            <aside class="about-sidebar">
+              <div class="sidebar-block">
+                <h3>About 바람상점</h3>
+                <p>
+                  화려한 장식보다 매일 손이 가는 편안함을 우선합니다. 책상 위와 가방 속에서 조용히 제 몫을 다하는 물건을 소개합니다.
+                </p>
+              </div>
+              <div class="sidebar-block">
+                <h3>우리가 지키는 기준</h3>
+                <ul>
+                  <li>눈이 편안한 차분한 색감</li>
+                  <li>불필요한 포장을 줄인 단정한 구성</li>
+                  <li>매일 써도 질리지 않는 균형감</li>
+                </ul>
+              </div>
+            </aside>
+
+            <article class="about-body">
+              <div class="about-banner-card">
+                <span class="banner-kicker">BARAM SHOP PHILOSOPHY</span>
+                <p class="banner-quote">“당신의 오늘에 가벼운 바람이 머물기를.”</p>
+              </div>
+              <h3>어떻게 고르고 만드나요?</h3>
+              <p>
+                바람상점의 모든 물건은 ‘오늘 책상 위에 올려두었을 때 마음이 편안한가’라는 질문에서 출발합니다. 아침에 처음 쥐는 머그컵의 온도, 외출할 때 챙기는 파우치의 촉감, 문득 떠오른 생각을 적는 노트의 종이 질감까지 세심하게 살핍니다.
+              </p>
+              <p>
+                익숙한 하루에 작은 설렘을 더하는 물건, 바람상점에서 천천히 둘러보고 나에게 맞는 사물을 골라 보세요.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <a class="wordmark" href="#home">바람상점<span>.</span></a>
+          <p class="footer-sub">당신의 오늘에 가벼운 바람이 머물기를.</p>
+        </div>
+        <small>© 2026 바람상점. All rights reserved.</small>
+      </div>
+    </footer>
+
+    <!-- 장바구니 슬라이드 드로어 -->
+    <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="장바구니 패널" hidden>
+      <div class="cart-drawer-header">
+        <h3>장바구니 <span id="drawer-count-label">(0)</span></h3>
+        <button type="button" class="icon-btn" id="cart-close-btn" aria-label="장바구니 닫기">✕</button>
+      </div>
+
+      <div class="cart-drawer-body" id="cart-items-container">
+        <p class="cart-empty">장바구니가 비어 있어요.</p>
+      </div>
+
+      <div class="cart-drawer-footer">
+        <div class="cart-total-row">
+          <span>총 결제 예정 금액</span>
+          <strong id="cart-total-price">0원</strong>
+        </div>
+        <button type="button" class="btn-primary full-width" id="checkout-btn">주문하기</button>
+      </div>
+    </aside>
+
+    <!-- 하단 토스트 알림 -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </body>
 </html>

@@ -1,36 +1,178 @@
+import {
+  addCartItem,
+  formatWon,
+  getCartQuantity,
+  getCartTotal,
+  getItemTotal,
+  normalizeCart,
+  updateCartItemQuantity,
+} from "./cart.js";
+
 const productList = document.querySelector("#product-list");
-const cartCount = document.querySelector(".cart-count");
-const cartLink = document.querySelector(".cart-link");
-const numberFormat = new Intl.NumberFormat("ko-KR");
+const cartCountEl = document.querySelector("#cart-count");
+const drawerCountLabel = document.querySelector("#drawer-count-label");
+const cartItemsContainer = document.querySelector("#cart-items-container");
+const cartTotalPriceEl = document.querySelector("#cart-total-price");
+const cartDrawer = document.querySelector("#cart-drawer");
+const cartBackdrop = document.querySelector("#cart-backdrop");
+const toastEl = document.querySelector("#toast");
+
 const productImages = {
   P01: "./images/mug_photo.png",
   P02: "./images/pouch_photo.png",
   P03: "./images/note_photo.png",
 };
 
-try {
-  const response = await fetch("./products.json");
+let allProducts = [];
+let activeCategory = "전체";
+let searchQuery = "";
+let cart = normalizeCart(JSON.parse(localStorage.getItem("baram_cart") || "[]"));
 
-  if (!response.ok) {
-    throw new Error(`상품 정보를 불러오지 못했습니다. (${response.status})`);
+function showToast(message) {
+  toastEl.textContent = message;
+  toastEl.classList.add("show");
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+}
+
+/* 1. 장바구니 상태 관리 & 렌더링 */
+function saveCart() {
+  localStorage.setItem("baram_cart", JSON.stringify(cart));
+}
+
+function addToCart(product) {
+  const result = addCartItem(cart, product);
+  if (!result.changed) {
+    showToast("상품은 최대 99개까지 담을 수 있어요.");
+    return;
+  }
+  cart = result.items;
+  saveCart();
+  renderCart();
+  showToast(`'${product.name}'이(가) 장바구니에 담겼습니다.`);
+}
+
+function updateCartQty(id, delta) {
+  const result = updateCartItemQuantity(cart, id, delta);
+  if (!result.changed) {
+    showToast("상품은 최대 99개까지 담을 수 있어요.");
+    return;
+  }
+  cart = result.items;
+  saveCart();
+  renderCart();
+}
+
+function renderCart() {
+  const totalQty = getCartQuantity(cart);
+  const totalPrice = getCartTotal(cart);
+
+  cartCountEl.textContent = String(totalQty);
+  drawerCountLabel.textContent = `(${totalQty})`;
+  cartTotalPriceEl.textContent = formatWon(totalPrice);
+
+  cartItemsContainer.replaceChildren();
+  if (cart.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "cart-empty";
+    empty.textContent = "장바구니가 비어 있어요.";
+    cartItemsContainer.append(empty);
+    return;
   }
 
-  const products = await response.json();
+  for (const item of cart) {
+    const row = document.createElement("div");
+    row.className = "cart-item";
 
-  if (!Array.isArray(products)) {
-    throw new Error("상품 정보의 형식이 올바르지 않습니다.");
+    const img = document.createElement("img");
+    img.src = productImages[item.id] || "";
+    img.alt = item.name;
+
+    const meta = document.createElement("div");
+    meta.className = "cart-item-meta";
+    const title = document.createElement("strong");
+    title.textContent = item.name;
+    const price = document.createElement("span");
+    price.textContent = formatWon(getItemTotal(item));
+    meta.append(title, price);
+
+    const controls = document.createElement("div");
+    controls.className = "qty-controls";
+    const minusBtn = document.createElement("button");
+    minusBtn.type = "button";
+    minusBtn.className = "qty-btn";
+    minusBtn.textContent = "−";
+    minusBtn.addEventListener("click", () => updateCartQty(item.id, -1));
+
+    const qtyText = document.createElement("span");
+    qtyText.textContent = String(item.qty);
+
+    const plusBtn = document.createElement("button");
+    plusBtn.type = "button";
+    plusBtn.className = "qty-btn";
+    plusBtn.textContent = "+";
+    plusBtn.addEventListener("click", () => updateCartQty(item.id, 1));
+
+    controls.append(minusBtn, qtyText, plusBtn);
+    row.append(img, meta, controls);
+    cartItemsContainer.append(row);
   }
+}
+
+function openCart() {
+  cartBackdrop.hidden = false;
+  cartDrawer.hidden = false;
+}
+
+function closeCart() {
+  cartBackdrop.hidden = true;
+  cartDrawer.hidden = true;
+}
+
+document.querySelector("#cart-open-btn").addEventListener("click", openCart);
+document.querySelector("#cart-close-btn").addEventListener("click", closeCart);
+cartBackdrop.addEventListener("click", closeCart);
+document.querySelector("#checkout-btn").addEventListener("click", () => {
+  if (cart.length === 0) {
+    showToast("먼저 상품을 담아 주세요.");
+    return;
+  }
+  cart = [];
+  saveCart();
+  renderCart();
+  closeCart();
+  showToast("주문이 접수되었습니다. 감사합니다!");
+});
+
+/* 2. 검색 및 카테고리 필터 연동 */
+function renderProducts() {
+  const filtered = allProducts.filter((product) => {
+    const matchCategory = activeCategory === "전체" || product.category === activeCategory;
+    const keyword = searchQuery.trim().toLowerCase();
+    const matchKeyword =
+      !keyword ||
+      product.name.toLowerCase().includes(keyword) ||
+      (product.description && product.description.toLowerCase().includes(keyword)) ||
+      (product.category && product.category.toLowerCase().includes(keyword));
+    return matchCategory && matchKeyword;
+  });
 
   productList.replaceChildren();
 
-  for (const product of products) {
+  if (filtered.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "empty-result";
+    empty.textContent = "검색 조건에 맞는 물건이 없어요.";
+    productList.append(empty);
+    return;
+  }
+
+  for (const product of filtered) {
     const card = document.createElement("article");
     card.className = "product-card";
 
     const artwork = document.createElement("div");
     artwork.className = "product-art";
-    artwork.dataset.product = product.id;
-
     const image = document.createElement("img");
     image.className = "product-image";
     image.src = productImages[product.id];
@@ -41,30 +183,122 @@ try {
     info.className = "product-info";
 
     const details = document.createElement("div");
+    if (product.category) {
+      const tag = document.createElement("span");
+      tag.className = "product-category-tag";
+      tag.textContent = product.category;
+      details.append(tag);
+    }
+
     const name = document.createElement("h3");
     name.className = "product-name";
     name.textContent = product.name;
 
+    if (product.description) {
+      const desc = document.createElement("p");
+      desc.className = "product-desc";
+      desc.textContent = product.description;
+      details.append(name, desc);
+    } else {
+      details.append(name);
+    }
+
     const price = document.createElement("p");
     price.className = "product-price";
-    price.textContent = `${numberFormat.format(product.price)}원`;
-    details.append(name, price);
+    price.textContent = formatWon(product.price);
+    details.append(price);
 
     const addButton = document.createElement("button");
     addButton.className = "add-to-cart";
     addButton.type = "button";
     addButton.textContent = "+";
     addButton.setAttribute("aria-label", `${product.name} 장바구니에 담기`);
-    addButton.addEventListener("click", () => {
-      const count = Number(cartCount.textContent) + 1;
-      cartCount.textContent = String(count);
-      cartLink.setAttribute("aria-label", `장바구니, ${count}개`);
-    });
+    addButton.addEventListener("click", () => addToCart(product));
 
     info.append(details, addButton);
     card.append(artwork, info);
     productList.append(card);
   }
+}
+
+function setCategory(category) {
+  activeCategory = category;
+  document.querySelectorAll(".pill").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.category === category);
+  });
+  renderProducts();
+}
+
+document.querySelectorAll(".pill").forEach((btn) => {
+  btn.addEventListener("click", () => setCategory(btn.dataset.category));
+});
+
+document.querySelectorAll(".mega-card").forEach((link) => {
+  link.addEventListener("click", () => {
+    setCategory(link.dataset.filter);
+    document.querySelector("#site-nav").classList.remove("mobile-open");
+  });
+});
+
+const globalSearchInput = document.querySelector("#global-search-input");
+const productSearchInput = document.querySelector("#product-search-input");
+const searchBarPanel = document.querySelector("#search-bar-panel");
+
+function syncSearch(value) {
+  searchQuery = value;
+  globalSearchInput.value = value;
+  productSearchInput.value = value;
+  renderProducts();
+}
+
+globalSearchInput.addEventListener("input", (e) => syncSearch(e.target.value));
+productSearchInput.addEventListener("input", (e) => syncSearch(e.target.value));
+
+document.querySelector("#search-open-btn").addEventListener("click", () => {
+  searchBarPanel.hidden = false;
+  globalSearchInput.focus();
+});
+
+document.querySelector("#search-close-btn").addEventListener("click", () => {
+  searchBarPanel.hidden = true;
+});
+
+/* 3. 넘어가는 표시(슬라이더) & 모바일 내비게이션 */
+const slides = document.querySelectorAll(".slide-card");
+const dots = document.querySelectorAll(".dot");
+const slideCounter = document.querySelector("#slide-counter");
+let currentSlide = 0;
+
+function goToSlide(index) {
+  currentSlide = (index + slides.length) % slides.length;
+  slides.forEach((slide, i) => slide.classList.toggle("active", i === currentSlide));
+  dots.forEach((dot, i) => dot.classList.toggle("active", i === currentSlide));
+  slideCounter.textContent = `0${currentSlide + 1} / 0${slides.length}`;
+}
+
+document.querySelector("#prev-slide").addEventListener("click", () => goToSlide(currentSlide - 1));
+document.querySelector("#next-slide").addEventListener("click", () => goToSlide(currentSlide + 1));
+dots.forEach((dot) => {
+  dot.addEventListener("click", () => goToSlide(Number(dot.dataset.index)));
+});
+
+const mobileMenuBtn = document.querySelector("#mobile-menu-btn");
+const siteNav = document.querySelector("#site-nav");
+mobileMenuBtn.addEventListener("click", () => {
+  const isOpen = siteNav.classList.toggle("mobile-open");
+  mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+});
+
+/* 4. 초기 데이터 로드 */
+renderCart();
+
+try {
+  const response = await fetch("./products.json");
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const products = await response.json();
+  if (!Array.isArray(products)) throw new Error("데이터 형식 오류");
+  allProducts = products;
+  renderProducts();
 } catch (error) {
   console.error(error);
   const message = document.createElement("p");
