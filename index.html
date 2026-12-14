@@ -9,8 +9,8 @@
     <link rel="stylesheet" href="./style.css" />
     <script type="module" src="./app.js"></script>
   </head>
-  <body>
-    <!-- 상단 고정 헤더 & 드롭다운 메가메뉴 -->
+  <body class="seamless-canvas">
+    <!-- 상단 헤더: 경계선 없이 배경 그라데이션 위에 자연스럽게 얹힘 -->
     <header class="site-header">
       <div class="header-inner">
         <a class="wordmark" href="#home" aria-label="바람상점 홈">바람상점<span>.</span></a>
@@ -88,7 +88,7 @@
     </header>
 
     <main id="home">
-      <!-- 히어로 + 넘어가는 표시(캐러셀 배너) -->
+      <!-- 히어로 + 넘어가는 표시(캐러셀 배너): 경계 없이 흰색으로 스며듦 -->
       <section class="hero-section">
         <div class="container">
           <div class="hero-top">
@@ -131,7 +131,6 @@
                 </article>
               </div>
 
-              <!-- 넘어가는 표시 컨트롤 (화살표 + 인디케이터 도트 + 진행 번호) -->
               <div class="slider-controls">
                 <div class="slider-dots" id="slider-dots" role="tablist" aria-label="슬라이드 선택">
                   <button type="button" class="dot active" data-index="0" aria-label="1번 슬라이드"></button>
@@ -149,40 +148,43 @@
         </div>
       </section>
 
-      <!-- 상품 목록 + 실시간 검색 및 카테고리 필터 -->
+      <!-- 상품 섹션: 왼쪽 세로 카테고리 + 오른쪽 검색 & 상품 그리드 -->
       <section class="products-section" id="products" aria-labelledby="products-title">
         <div class="container">
-          <div class="section-header-bar">
-            <div>
-              <p class="eyebrow">PICKED WITH CARE</p>
+          <div class="side-layout">
+            <aside class="side-category-rail" aria-label="카테고리 목록">
+              <p class="eyebrow">CATEGORIES</p>
               <h2 id="products-title">오늘의 물건</h2>
-            </div>
-
-            <div class="filter-toolbar">
-              <div class="category-pills" id="category-pills" role="tablist" aria-label="카테고리 필터">
-                <button type="button" class="pill active" data-category="전체">전체</button>
+              <div class="category-pills vertical-categories" id="category-pills" role="tablist" aria-label="카테고리 필터">
+                <button type="button" class="pill active" data-category="전체">전체 물건</button>
                 <button type="button" class="pill" data-category="테이블웨어">테이블웨어</button>
                 <button type="button" class="pill" data-category="패브릭">패브릭</button>
                 <button type="button" class="pill" data-category="문구">문구</button>
               </div>
-              <div class="inline-search">
-                <input
-                  type="search"
-                  id="product-search-input"
-                  placeholder="상품 검색..."
-                  aria-label="상품 목록 내 검색"
-                />
+            </aside>
+
+            <div class="side-content-col">
+              <div class="content-toolbar">
+                <p class="side-subnote">오래 곁에 두고 싶은 사물들을 고릅니다.</p>
+                <div class="inline-search">
+                  <input
+                    type="search"
+                    id="product-search-input"
+                    placeholder="상품 검색..."
+                    aria-label="상품 목록 내 검색"
+                  />
+                </div>
+              </div>
+
+              <div class="product-grid" id="product-list" aria-live="polite">
+                <p class="loading-message">상품을 불러오고 있어요...</p>
               </div>
             </div>
-          </div>
-
-          <div class="product-grid" id="product-list" aria-live="polite">
-            <p class="loading-message">상품을 불러오고 있어요...</p>
           </div>
         </div>
       </section>
 
-      <!-- 회사(상점) 소개 섹션 -->
+      <!-- 상점/회사 소개 섹션: 상단 경계 없이 이어지는 에디토리얼 2단 구조 -->
       <section class="about-section" id="about" aria-labelledby="about-title">
         <div class="container">
           <div class="about-header">
@@ -195,7 +197,6 @@
             </div>
           </div>
 
-          <!-- 핵심 지표 카드 2단 -->
           <div class="stat-cards">
             <div class="stat-card">
               <strong>3가지</strong>
@@ -207,7 +208,6 @@
             </div>
           </div>
 
-          <!-- 좌측 요약 메타 + 우측 본문 스토리 그리드 -->
           <div class="about-editorial-grid">
             <aside class="about-sidebar">
               <div class="sidebar-block">
