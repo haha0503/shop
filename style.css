@@ -1,0 +1,330 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap");
+
+:root {
+  font-family: "DM Sans", "Noto Sans KR", sans-serif;
+  --ink: #1E242B;
+  --muted: #687380;
+  --bg: #F8FAFC;
+  --breeze: #E5F0FA;
+  --accent: #4E79A7;
+  --line: rgba(30, 36, 43, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 전체 좌우 비대칭 2단 레이아웃 */
+.layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* 왼쪽 사이드바: 스크롤해도 따라오는 고정 메뉴 */
+.site-header {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 44px 32px;
+  border-right: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.wordmark {
+  display: inline-block;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.wordmark span {
+  color: var(--accent);
+}
+
+.tagline {
+  margin: 10px 0 36px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.site-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.site-nav a:hover {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.header-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cart-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.cart-count {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--breeze);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.copyright {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* 오른쪽 메인 흐름 */
+.main-content {
+  min-width: 0;
+}
+
+/* 히어로: 사진 대신 은은한 바람빛 그라데이션 + 큰 문장 */
+.hero {
+  padding: 96px 8% 88px;
+  background:
+    radial-gradient(ellipse 65% 60% at 85% 20%, rgba(182, 210, 236, 0.45), transparent 70%),
+    linear-gradient(180deg, var(--breeze) 0%, var(--bg) 100%);
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(34px, 4vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.24;
+}
+
+.hero-description {
+  margin: 20px 0 32px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 22px;
+  border: 1px solid rgba(30, 36, 43, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 180ms ease;
+}
+
+.hero-link:hover {
+  background: var(--ink);
+  color: #FFFFFF;
+  border-color: var(--ink);
+}
+
+/* 상품 섹션: 한 줄에 3개 나란히 */
+.products-section {
+  padding: 76px 8% 84px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 6px;
+  color: var(--muted);
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.section-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.product-art {
+  aspect-ratio: 1.1;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--breeze);
+}
+
+.product-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 280ms ease;
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.03);
+}
+
+.product-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 2px 0;
+}
+
+.product-name {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.product-price {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.add-to-cart {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 18px;
+  transition: all 160ms ease;
+}
+
+.add-to-cart:hover {
+  background: var(--ink);
+  color: #FFFFFF;
+}
+
+.loading-message,
+.error-message {
+  grid-column: 1 / -1;
+  padding: 44px 0;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* 상점 이야기 & 푸터 */
+.about-section {
+  padding: 64px 8%;
+  border-top: 1px solid var(--line);
+}
+
+.about-section .eyebrow {
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+
+.about-section > p:last-child {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.site-footer {
+  padding: 28px 8% 48px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .site-header {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    padding: 20px 6%;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tagline,
+  .copyright {
+    display: none;
+  }
+
+  .site-nav {
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}
