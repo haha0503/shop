@@ -10,7 +10,7 @@
     <script type="module" src="./app.js"></script>
   </head>
   <body class="seamless-canvas">
-    <!-- 상단 헤더: 경계선 없이 배경 그라데이션 위에 자연스럽게 얹힘 -->
+    <!-- 상단 헤더: 얇은 헤어라인 하단 경계 -->
     <header class="site-header">
       <div class="header-inner">
         <a class="wordmark" href="#home" aria-label="바람상점 홈">바람상점<span>.</span></a>
@@ -88,59 +88,79 @@
     </header>
 
     <main id="home">
-      <!-- 히어로 + 넘어가는 표시(캐러셀 배너): 경계 없이 흰색으로 스며듦 -->
+      <!-- 히어로: 에디토리얼 2단 구조 + 비주얼/텍스트 분리형 쇼케이스 -->
       <section class="hero-section">
         <div class="container">
-          <div class="hero-top">
-            <div class="hero-copy">
-              <p class="eyebrow">A LITTLE BREEZE FOR YOUR DAY</p>
-              <h1>매일의 작은 순간을<br />다정하게 채워 줄 물건.</h1>
-              <p class="hero-description">
-                서두르지 않고 천천히 머물다 가는 하루를 위하여,<br />
-                오래 곁에 두고 싶은 사물들을 고릅니다.
-              </p>
-              <div class="hero-cta-group">
-                <a class="btn-primary" href="#product-section">오늘의 물건 보기</a>
-                <a class="btn-secondary" href="#about">상점 이야기</a>
-              </div>
-            </div>
+          <div class="hero-frame">
+            <span class="corner-mark top-left" aria-hidden="true">+</span>
+            <span class="corner-mark top-right" aria-hidden="true">+</span>
+            <span class="corner-mark bottom-left" aria-hidden="true">+</span>
+            <span class="corner-mark bottom-right" aria-hidden="true">+</span>
 
-            <!-- 넘어가는 표시가 포함된 하이라이트 쇼케이스 카드 -->
-            <div class="showcase-slider" id="story-showcase" aria-roledescription="carousel" aria-label="추천 큐레이션">
-              <div class="slider-track" id="slider-track">
-                <article class="slide-card active">
-                  <div class="slide-visual gradient-1">
-                    <span class="slide-badge">CURATION 01</span>
-                    <h3>아침의 온기를 담은<br />블루 세라믹 머그</h3>
-                    <p>차분한 색감과 손에 감기는 부드러운 곡선</p>
-                  </div>
-                </article>
-                <article class="slide-card">
-                  <div class="slide-visual gradient-2">
-                    <span class="slide-badge">CURATION 02</span>
-                    <h3>가방 속 단정한 여백,<br />데일리 코튼 파우치</h3>
-                    <p>매일 들고 다니는 작은 물건들의 제자리</p>
-                  </div>
-                </article>
-                <article class="slide-card">
-                  <div class="slide-visual gradient-3">
-                    <span class="slide-badge">CURATION 03</span>
-                    <h3>스쳐 가는 생각을 붙잡는<br />바람결 무지 노트</h3>
-                    <p>부담 없이 펼치고 기록하는 180도 제본</p>
-                  </div>
-                </article>
-              </div>
-
-              <div class="slider-controls">
-                <div class="slider-dots" id="slider-dots" role="tablist" aria-label="슬라이드 선택">
-                  <button type="button" class="dot active" data-index="0" aria-label="1번 슬라이드"></button>
-                  <button type="button" class="dot" data-index="1" aria-label="2번 슬라이드"></button>
-                  <button type="button" class="dot" data-index="2" aria-label="3번 슬라이드"></button>
+            <div class="hero-top">
+              <div class="hero-copy">
+                <p class="eyebrow">A LITTLE BREEZE FOR YOUR DAY</p>
+                <h1>매일의 작은 순간을<br />다정하게 채워 줄 물건.</h1>
+                <p class="hero-description">
+                  서두르지 않고 천천히 머물다 가는 하루를 위하여,<br />
+                  오래 곁에 두고 싶은 사물들을 고릅니다.
+                </p>
+                <div class="hero-cta-group">
+                  <a class="btn-primary" href="#product-section">오늘의 물건 보기</a>
+                  <a class="btn-secondary" href="#about">상점 이야기</a>
                 </div>
-                <div class="slider-nav">
-                  <span class="slide-counter" id="slide-counter">01 / 03</span>
-                  <button type="button" class="arrow-btn" id="prev-slide" aria-label="이전 슬라이드">←</button>
-                  <button type="button" class="arrow-btn" id="next-slide" aria-label="다음 슬라이드">→</button>
+                <div class="hero-meta-strip">
+                  <span>01 TABLEWARE</span>
+                  <span>·</span>
+                  <span>02 FABRIC</span>
+                  <span>·</span>
+                  <span>03 STATIONERY</span>
+                </div>
+              </div>
+
+              <!-- 비주얼과 텍스트가 깔끔하게 분리된 하이라이트 쇼케이스 -->
+              <div class="showcase-slider" id="story-showcase" aria-roledescription="carousel" aria-label="추천 큐레이션">
+                <div class="slider-track" id="slider-track">
+                  <article class="slide-card active">
+                    <div class="slide-visual gradient-1">
+                      <span class="slide-badge">CURATION 01</span>
+                    </div>
+                    <div class="slide-caption">
+                      <h3>아침의 온기를 담은 블루 세라믹 머그</h3>
+                      <p>차분한 색감과 손에 감기는 부드러운 곡선</p>
+                    </div>
+                  </article>
+                  <article class="slide-card">
+                    <div class="slide-visual gradient-2">
+                      <span class="slide-badge">CURATION 02</span>
+                    </div>
+                    <div class="slide-caption">
+                      <h3>가방 속 단정한 여백, 데일리 코튼 파우치</h3>
+                      <p>매일 들고 다니는 작은 물건들의 제자리</p>
+                    </div>
+                  </article>
+                  <article class="slide-card">
+                    <div class="slide-visual gradient-3">
+                      <span class="slide-badge">CURATION 03</span>
+                    </div>
+                    <div class="slide-caption">
+                      <h3>스쳐 가는 생각을 붙잡는 바람결 무지 노트</h3>
+                      <p>부담 없이 펼치고 기록하는 180도 제본</p>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="slider-controls">
+                  <div class="slider-dots" id="slider-dots" role="tablist" aria-label="슬라이드 선택">
+                    <button type="button" class="dot active" data-index="0" aria-label="1번 슬라이드"></button>
+                    <button type="button" class="dot" data-index="1" aria-label="2번 슬라이드"></button>
+                    <button type="button" class="dot" data-index="2" aria-label="3번 슬라이드"></button>
+                  </div>
+                  <div class="slider-nav">
+                    <span class="slide-counter" id="slide-counter">01 / 03</span>
+                    <button type="button" class="arrow-btn" id="prev-slide" aria-label="이전 슬라이드">←</button>
+                    <button type="button" class="arrow-btn" id="next-slide" aria-label="다음 슬라이드">→</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -148,7 +168,7 @@
         </div>
       </section>
 
-      <!-- 상품 섹션: 왼쪽 세로 카테고리 + 오른쪽 검색 & 상품 그리드 -->
+      <!-- 상품 섹션: 왼쪽 세로 카테고리 레일 + 오른쪽 상품 그리드 -->
       <section class="products-section" id="product-section" aria-labelledby="products-title">
         <div class="container">
           <div class="side-layout">
@@ -183,11 +203,11 @@
         </div>
       </section>
 
-      <!-- 상점/회사 소개 섹션: 상단 경계 없이 이어지는 에디토리얼 2단 구조 -->
+      <!-- 상점/회사 소개 섹션: 헤어라인 에디토리얼 2단 구조 -->
       <section class="about-section" id="about" aria-labelledby="about-title">
         <div class="container">
           <div class="about-header">
-            <span class="back-tag">← FROM OUR LITTLE SHOP</span>
+            <span class="back-tag">FROM OUR LITTLE SHOP</span>
             <h2 id="about-title">바람상점은 일상의 속도를 늦추는<br />작고 단단한 사물을 만듭니다</h2>
             <div class="meta-chips">
               <span>브랜드 스토리</span>
@@ -198,10 +218,12 @@
 
           <div class="stat-cards">
             <div class="stat-card">
+              <span class="stat-index">01 / SELECTION</span>
               <strong>3가지</strong>
               <span>계절마다 엄선한 시그니처 오브제</span>
             </div>
             <div class="stat-card">
+              <span class="stat-index">02 / CRAFT</span>
               <strong>100%</strong>
               <span>오래 곁에 두고 쓸 수 있는 소재와 마감</span>
             </div>
