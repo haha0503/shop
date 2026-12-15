@@ -41,6 +41,19 @@ a {
 button {
   font: inherit;
   cursor: pointer;
+  min-height: 44px;
+  width: auto;
+}
+
+.btn-primary,
+.btn-secondary {
+  min-height: 44px;
+  width: auto;
+}
+
+:focus-visible {
+  outline: 3px solid #1a56db;
+  outline-offset: 2px;
 }
 
 .container {
@@ -184,8 +197,7 @@ button {
 }
 
 .icon-btn {
-  width: 36px;
-  height: 36px;
+  padding: 0 10px;
   border-radius: 50%;
   border: 1px solid rgba(188, 204, 220, 0.75);
   background: var(--paper);
@@ -234,8 +246,7 @@ button {
 
 .mobile-menu-btn {
   display: none;
-  width: 36px;
-  height: 36px;
+  padding: 0 10px;
   border-radius: 10px;
   border: 1px solid var(--line);
   background: var(--paper);
@@ -270,7 +281,6 @@ button {
   color: var(--ink);
   font: inherit;
   font-size: 13.5px;
-  outline: none;
 }
 
 .search-bar-inner input:focus {
@@ -464,16 +474,27 @@ button {
 }
 
 .dot {
-  width: 8px;
-  height: 8px;
   padding: 0;
   border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+
+.dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
   border-radius: 999px;
   background: var(--line);
   transition: width 200ms ease, background 200ms ease;
 }
 
 .dot.active {
+  background: transparent;
+}
+
+.dot.active::before {
   width: 22px;
   background: var(--accent);
 }
@@ -492,8 +513,7 @@ button {
 }
 
 .arrow-btn {
-  width: 30px;
-  height: 30px;
+  padding: 0 10px;
   border-radius: 50%;
   border: 1px solid rgba(188, 204, 220, 0.75);
   background: var(--paper);
@@ -587,7 +607,6 @@ button {
   font: inherit;
   font-size: 12.5px;
   width: 210px;
-  outline: none;
 }
 
 .inline-search input:focus {
@@ -596,7 +615,7 @@ button {
 
 .products {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
   margin: 0;
   padding: 0;
@@ -675,7 +694,7 @@ button {
 }
 
 .add-to-cart {
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 12px;
   flex-shrink: 0;
   border-radius: 999px;
@@ -968,8 +987,7 @@ button {
 }
 
 .qty-btn {
-  width: 26px;
-  height: 26px;
+  padding: 0 12px;
   border-radius: 7px;
   border: 1px solid rgba(188, 204, 220, 0.75);
   background: var(--paper);
@@ -1061,10 +1079,6 @@ button {
     background: var(--blue);
   }
 
-  .products {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .about-editorial-grid {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -1115,7 +1129,6 @@ button {
     transform: none;
   }
 
-  .products,
   .stat-cards {
     grid-template-columns: 1fr;
   }
@@ -1128,5 +1141,11 @@ button {
   .footer-inner {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+@media (min-width: 800px) {
+  .products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
