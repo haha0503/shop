@@ -53,7 +53,7 @@
               </div>
             </div>
           </div>
-          <a href="#story-showcase" class="nav-link">큐레이션</a>
+          <a href="#product-section" class="nav-link">오늘의 물건</a>
           <a href="#about" class="nav-link">상점 이야기</a>
         </nav>
 
@@ -88,7 +88,7 @@
     </header>
 
     <main id="home">
-      <!-- 히어로: 쿨화이트 · 도트 매트릭스 · 은은한 블루 무드 전환 -->
+      <!-- 히어로: curation-1~3 은은한 배경 + 3-Object 입체 부채꼴(Fan) 쇼케이스 -->
       <section class="hero-section" id="story-showcase" aria-roledescription="carousel" aria-label="추천 큐레이션">
         <div class="hero-bg-stage" aria-hidden="true">
           <div class="hero-dot-matrix"></div>
@@ -98,49 +98,101 @@
         </div>
 
         <div class="container hero-container">
-          <div class="hero-copy">
-            <p class="eyebrow">A LITTLE BREEZE FOR YOUR DAY</p>
-            <h1>매일의 작은 순간을<br />다정하게 채워 줄 물건.</h1>
-            <p class="hero-description">
-              서두르지 않고 천천히 머물다 가는 하루를 위하여,<br />
-              오래 곁에 두고 싶은 사물들을 고릅니다.
-            </p>
-            <div class="hero-cta-group">
-              <a class="btn-primary" href="#product-section">오늘의 물건 보기</a>
-              <a class="btn-secondary" href="#about">상점 이야기</a>
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow">BARAM SHOP · DAILY OBJECTS</p>
+              <h1>느리게 흐르는 하루를 위한<br />조용한 사물들.</h1>
+              <p class="hero-description">
+                서두르지 않고 천천히 머물다 가는 하루를 위하여,<br />
+                불필요한 장식을 덜어내고 오래 곁에 두고 싶은 물건을 고릅니다.
+              </p>
+              <div class="hero-cta-group">
+                <a class="btn-primary" href="#product-section">오늘의 물건 보기</a>
+                <a class="btn-secondary" href="#about">상점 이야기</a>
+              </div>
+            </div>
+
+            <!-- 3개 오브제 부채꼴(Fan) 인터랙티브 스테이지 -->
+            <div class="fan-stage-wrap">
+              <div class="fan-stage" id="fan-stage">
+                <article class="fan-card is-active" data-fan-index="0" tabindex="0" role="button" aria-label="구름 머그컵 보기">
+                  <div class="fan-card-media">
+                    <img src="./images/mug_photo.png" alt="구름 머그컵" />
+                  </div>
+                  <div class="fan-card-body">
+                    <span class="fan-card-tag">테이블웨어</span>
+                    <strong>구름 머그컵</strong>
+                    <p>아침의 첫 온기를 오래 머금는 세라믹 머그</p>
+                    <div class="fan-card-foot">
+                      <span>18,000원</span>
+                      <button type="button" class="fan-add-btn" data-add-id="P01">+ 담기</button>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="fan-card is-next" data-fan-index="1" tabindex="0" role="button" aria-label="바람 파우치 보기">
+                  <div class="fan-card-media">
+                    <img src="./images/pouch_photo.png" alt="바람 파우치" />
+                  </div>
+                  <div class="fan-card-body">
+                    <span class="fan-card-tag">패브릭</span>
+                    <strong>바람 파우치</strong>
+                    <p>손끝에 부드럽게 감기는 코튼 패브릭 파우치</p>
+                    <div class="fan-card-foot">
+                      <span>14,000원</span>
+                      <button type="button" class="fan-add-btn" data-add-id="P02">+ 담기</button>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="fan-card is-prev" data-fan-index="2" tabindex="0" role="button" aria-label="하늘 노트 보기">
+                  <div class="fan-card-media">
+                    <img src="./images/note_photo.png" alt="하늘 노트" />
+                  </div>
+                  <div class="fan-card-body">
+                    <span class="fan-card-tag">문구</span>
+                    <strong>하늘 노트</strong>
+                    <p>문득 떠오른 생각을 차분히 기록하는 무선 노트</p>
+                    <div class="fan-card-foot">
+                      <span>9,000원</span>
+                      <button type="button" class="fan-add-btn" data-add-id="P03">+ 담기</button>
+                    </div>
+                  </div>
+                </article>
+              </div>
             </div>
           </div>
 
-          <!-- 하단 프로스티드 글래스 플로팅 컨트롤 독 -->
+          <!-- 하단 프로스티드 컨트롤 독 -->
           <div class="hero-bottom-bar">
             <div class="floating-dock">
-              <div class="slider-dots" id="slider-dots" role="tablist" aria-label="배경 무드 선택">
-                <button type="button" class="dot active" data-index="0" aria-label="1번 무드"></button>
-                <button type="button" class="dot" data-index="1" aria-label="2번 무드"></button>
-                <button type="button" class="dot" data-index="2" aria-label="3번 무드"></button>
+              <div class="slider-dots" id="slider-dots" role="tablist" aria-label="오브제 선택">
+                <button type="button" class="dot active" data-index="0" aria-label="1번 오브제"></button>
+                <button type="button" class="dot" data-index="1" aria-label="2번 오브제"></button>
+                <button type="button" class="dot" data-index="2" aria-label="3번 오브제"></button>
               </div>
 
               <div class="hero-mood-meta">
                 <span class="slide-counter" id="slide-counter">01 / 03</span>
                 <span class="mood-divider" aria-hidden="true">·</span>
-                <span class="mood-label" id="mood-label">아침의 온기를 담은 블루 세라믹 머그</span>
+                <span class="mood-label" id="mood-label">구름 머그컵 — 아침의 온기를 담은 블루 세라믹 머그</span>
               </div>
             </div>
 
             <div class="slider-nav">
-              <button type="button" class="arrow-btn" id="prev-slide" aria-label="이전 배경">←</button>
-              <button type="button" class="arrow-btn" id="next-slide" aria-label="다음 배경">→</button>
+              <button type="button" class="arrow-btn" id="prev-slide" aria-label="이전 오브제">←</button>
+              <button type="button" class="arrow-btn" id="next-slide" aria-label="다음 오브제">→</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 상품 섹션 -->
+      <!-- 상품 섹션: file:// 에서도 바로 보이도록 3개 카드 기본 마크업 포함 -->
       <section class="products-section" id="product-section" aria-labelledby="products-title">
         <div class="container">
           <div class="section-head">
             <div>
-              <p class="eyebrow">CURATED OBJECTS</p>
+              <p class="eyebrow">SELECTED OBJECTS</p>
               <h2 id="products-title">오늘의 물건</h2>
             </div>
 
@@ -165,25 +217,127 @@
           </div>
 
           <p id="message" class="product-message" role="status"></p>
-          <ul id="products" class="products"></ul>
+
+          <ul id="products" class="products">
+            <li class="product-card" data-category="테이블웨어" data-name="구름 머그컵" data-desc="아침의 첫 온기를 오래 머금는 세라믹 머그">
+              <div class="product-art">
+                <img class="product-image" src="./images/mug_photo.png" alt="구름 머그컵" />
+              </div>
+              <div class="product-info">
+                <div>
+                  <span class="product-category-tag">테이블웨어</span>
+                  <h3 class="product-name">구름 머그컵</h3>
+                  <p class="product-desc">아침의 첫 온기를 오래 머금는 세라믹 머그</p>
+                  <p class="product-price">18,000원</p>
+                </div>
+                <button type="button" class="add-to-cart" data-id="P01">담기</button>
+              </div>
+            </li>
+
+            <li class="product-card" data-category="패브릭" data-name="바람 파우치" data-desc="손끝에 부드럽게 감기는 코튼 패브릭 파우치">
+              <div class="product-art">
+                <img class="product-image" src="./images/pouch_photo.png" alt="바람 파우치" />
+              </div>
+              <div class="product-info">
+                <div>
+                  <span class="product-category-tag">패브릭</span>
+                  <h3 class="product-name">바람 파우치</h3>
+                  <p class="product-desc">손끝에 부드럽게 감기는 코튼 패브릭 파우치</p>
+                  <p class="product-price">14,000원</p>
+                </div>
+                <button type="button" class="add-to-cart" data-id="P02">담기</button>
+              </div>
+            </li>
+
+            <li class="product-card" data-category="문구" data-name="하늘 노트" data-desc="문득 떠오른 생각을 차분히 기록하는 무선 노트">
+              <div class="product-art">
+                <img class="product-image" src="./images/note_photo.png" alt="하늘 노트" />
+              </div>
+              <div class="product-info">
+                <div>
+                  <span class="product-category-tag">문구</span>
+                  <h3 class="product-name">하늘 노트</h3>
+                  <p class="product-desc">문득 떠오른 생각을 차분히 기록하는 무선 노트</p>
+                  <p class="product-price">9,000원</p>
+                </div>
+                <button type="button" class="add-to-cart" data-id="P03">담기</button>
+              </div>
+            </li>
+          </ul>
 
           <section class="cart-section" aria-labelledby="cart-title">
             <h2 id="cart-title">장바구니</h2>
-            <ul id="cart" aria-live="polite"></ul>
+            <ul id="cart" aria-live="polite">
+              <li class="cart-empty">장바구니가 비어 있어요.</li>
+            </ul>
             <p id="summary">합계 계산은 아직 하지 않습니다.</p>
           </section>
         </div>
       </section>
 
-      <!-- 상점 이야기 섹션: 마우스 커서에 반응하는 리더 카드 -->
+      <!-- 상점 이야기 & 세로 선 연대기 섹션 -->
       <section class="about-section" id="about" aria-labelledby="about-title">
         <div class="container">
-          <div class="about-header">
-            <span class="back-tag">FROM OUR LITTLE SHOP</span>
-            <h2 id="about-title">일상의 속도를 늦추는<br />작고 단단한 사물을 만듭니다</h2>
+          <div class="about-header-row">
+            <div>
+              <span class="back-tag">STUDIO NOTES · 상점 이야기</span>
+              <h2 id="about-title">일상의 속도를 늦추는<br />작고 단단한 사물을 만듭니다</h2>
+            </div>
+
+            <button
+              type="button"
+              class="btn-secondary timeline-toggle-btn"
+              id="timeline-toggle-btn"
+              aria-expanded="false"
+              aria-controls="brand-timeline-panel"
+            >
+              <span class="status-dot" aria-hidden="true"></span>
+              브랜드 현황 · 연대기 보기
+              <span class="toggle-chevron" aria-hidden="true">▾</span>
+            </button>
+          </div>
+
+          <!-- 세로 연결선과 도트 노드로 이어지는 브랜드 연대기 패널 -->
+          <div class="brand-timeline-panel" id="brand-timeline-panel" hidden>
+            <div class="timeline-card">
+              <div class="timeline-card-head">
+                <div>
+                  <span class="eyebrow">BRAND ARCHIVE & STATUS</span>
+                  <h3>바람상점 브랜드 현황</h3>
+                </div>
+                <span class="founded-badge">설립일 · 2026년 12월</span>
+              </div>
+
+              <ol class="vertical-timeline">
+                <li class="v-timeline-item is-current">
+                  <span class="v-node" aria-hidden="true"></span>
+                  <div class="v-timeline-body">
+                    <span class="v-year">2026. 12</span>
+                    <strong>바람상점 브랜드 론칭 및 데스크 소품 3종 출시</strong>
+                    <p>
+                      일상에 고요한 바람을 더하는 라이프스타일 브랜드 ‘바람상점’을 론칭하고,
+                      첫 시그니처 컬렉션인 구름 머그컵 · 바람 파우치 · 하늘 노트를 출시했습니다.
+                    </p>
+                  </div>
+                </li>
+
+                <li class="v-timeline-item">
+                  <span class="v-node" aria-hidden="true"></span>
+                  <div class="v-timeline-body">
+                    <span class="v-year">2026. 11</span>
+                    <strong>데스크 오브제 3종 소재 및 컬러 팔레트 확정</strong>
+                    <p>
+                      눈이 편안한 쿨화이트·슬레이트·스카이블루 색감과 불필요한 장식을 덜어낸
+                      단정한 형태를 기준으로 프로토타입 제작을 마쳤습니다.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+            </div>
           </div>
 
           <div class="about-grid">
+            <!-- 마우스 커서에 반응하는 포커스 리더 카드 -->
             <article class="reader-focus-card" aria-label="바람상점 철학">
               <p class="reader-line" tabindex="0">
                 서두르지 않고 천천히 머물다 가는 하루를 위해, 책상 위와 가방 속에서 조용히 제 몫을 다하는 물건을 고릅니다.
@@ -199,9 +353,9 @@
             <div class="about-side-cards">
               <div class="stat-cards">
                 <div class="stat-card">
-                  <span class="stat-index">01 / SELECTION</span>
-                  <strong>3가지</strong>
-                  <span>계절마다 엄선한 시그니처 오브제</span>
+                  <span class="stat-index">01 / LAUNCH</span>
+                  <strong>2026.12</strong>
+                  <span>바람상점 론칭 및 시그니처 3종 출시</span>
                 </div>
                 <div class="stat-card">
                   <span class="stat-index">02 / CRAFT</span>
@@ -228,7 +382,7 @@
       <div class="container footer-inner">
         <div>
           <a class="wordmark" href="#home">바람상점<span>.</span></a>
-          <p class="footer-sub">당신의 오늘에 가벼운 바람이 머물기를.</p>
+          <p class="footer-sub">당신의 오늘에 가벼운 바람이 머물기를. · Founded Dec 2026</p>
         </div>
         <small>© 2026 바람상점. All rights reserved.</small>
       </div>
