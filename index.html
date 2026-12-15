@@ -22,28 +22,28 @@
             </button>
             <div class="mega-dropdown">
               <div class="mega-grid">
-                <a href="#products" class="mega-card" data-filter="전체">
+                <a href="#product-section" class="mega-card" data-filter="전체">
                   <span class="mega-icon">✦</span>
                   <div>
                     <strong>전체 물건</strong>
                     <p>바람상점의 모든 셀렉션 보기</p>
                   </div>
                 </a>
-                <a href="#products" class="mega-card" data-filter="테이블웨어">
+                <a href="#product-section" class="mega-card" data-filter="테이블웨어">
                   <span class="mega-icon">☕</span>
                   <div>
                     <strong>테이블웨어</strong>
                     <p>식탁 위 고요한 온기를 더하는 기물</p>
                   </div>
                 </a>
-                <a href="#products" class="mega-card" data-filter="패브릭">
+                <a href="#product-section" class="mega-card" data-filter="패브릭">
                   <span class="mega-icon">☁</span>
                   <div>
                     <strong>패브릭</strong>
                     <p>손끝에 부드럽게 닿는 일상 소품</p>
                   </div>
                 </a>
-                <a href="#products" class="mega-card" data-filter="문구">
+                <a href="#product-section" class="mega-card" data-filter="문구">
                   <span class="mega-icon">✎</span>
                   <div>
                     <strong>문구</strong>
@@ -100,7 +100,7 @@
                 오래 곁에 두고 싶은 사물들을 고릅니다.
               </p>
               <div class="hero-cta-group">
-                <a class="btn-primary" href="#products">오늘의 물건 보기</a>
+                <a class="btn-primary" href="#product-section">오늘의 물건 보기</a>
                 <a class="btn-secondary" href="#about">상점 이야기</a>
               </div>
             </div>
@@ -149,7 +149,7 @@
       </section>
 
       <!-- 상품 섹션: 왼쪽 세로 카테고리 + 오른쪽 검색 & 상품 그리드 -->
-      <section class="products-section" id="products" aria-labelledby="products-title">
+      <section class="products-section" id="product-section" aria-labelledby="products-title">
         <div class="container">
           <div class="side-layout">
             <aside class="side-category-rail" aria-label="카테고리 목록">
@@ -176,9 +176,8 @@
                 </div>
               </div>
 
-              <div class="product-grid" id="product-list" aria-live="polite">
-                <p class="loading-message">상품을 불러오고 있어요...</p>
-              </div>
+              <p id="message" class="product-message" role="status"></p>
+              <ul id="products" class="products"></ul>
             </div>
           </div>
         </div>

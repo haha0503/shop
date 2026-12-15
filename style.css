@@ -594,10 +594,13 @@ button {
   border-color: var(--accent);
 }
 
-.product-grid {
+.products {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .product-card {
@@ -672,16 +675,16 @@ button {
 }
 
 .add-to-cart {
-  width: 36px;
-  height: 36px;
+  min-height: 36px;
+  padding: 0 12px;
   flex-shrink: 0;
-  border-radius: 50%;
+  border-radius: 999px;
   border: 1px solid rgba(188, 204, 220, 0.75);
   background: var(--paper);
   color: var(--ink);
-  font-size: 18px;
-  display: grid;
-  place-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
   transition: all 160ms ease;
 }
 
@@ -690,14 +693,16 @@ button {
   border-color: var(--accent);
 }
 
-.loading-message,
-.error-message,
-.empty-result {
-  grid-column: 1 / -1;
+.product-message {
+  margin: 0;
   padding: 48px 0;
   text-align: center;
   color: var(--muted);
   font-size: 14px;
+}
+
+.product-message:empty {
+  display: none;
 }
 
 /* 회사(상점) 소개 섹션: 상단 경계선 없이 부드러운 빛으로 이어짐 */
@@ -1056,7 +1061,7 @@ button {
     background: var(--blue);
   }
 
-  .product-grid {
+  .products {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1110,7 +1115,7 @@ button {
     transform: none;
   }
 
-  .product-grid,
+  .products,
   .stat-cards {
     grid-template-columns: 1fr;
   }

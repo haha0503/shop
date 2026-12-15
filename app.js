@@ -8,7 +8,8 @@ import {
   updateCartItemQuantity,
 } from "./cart.js";
 
-const productList = document.querySelector("#product-list");
+const productList = document.querySelector("#products");
+const messageEl = document.querySelector("#message");
 const cartCountEl = document.querySelector("#cart-count");
 const drawerCountLabel = document.querySelector("#drawer-count-label");
 const cartItemsContainer = document.querySelector("#cart-items-container");
@@ -151,24 +152,27 @@ function renderProducts() {
     const keyword = searchQuery.trim().toLowerCase();
     const matchKeyword =
       !keyword ||
-      product.name.toLowerCase().includes(keyword) ||
-      (product.description && product.description.toLowerCase().includes(keyword)) ||
-      (product.category && product.category.toLowerCase().includes(keyword));
+      String(product.name ?? "").toLowerCase().includes(keyword) ||
+      String(product.description ?? "").toLowerCase().includes(keyword) ||
+      String(product.category ?? "").toLowerCase().includes(keyword);
     return matchCategory && matchKeyword;
   });
 
   productList.replaceChildren();
 
-  if (filtered.length === 0) {
-    const empty = document.createElement("p");
-    empty.className = "empty-result";
-    empty.textContent = "검색 조건에 맞는 물건이 없어요.";
-    productList.append(empty);
+  if (allProducts.length === 0) {
+    messageEl.textContent = "등록된 상품이 없습니다.";
     return;
   }
 
+  if (filtered.length === 0) {
+    messageEl.textContent = "검색 조건에 맞는 물건이 없어요.";
+    return;
+  }
+
+  messageEl.textContent = "";
   for (const product of filtered) {
-    const card = document.createElement("article");
+    const card = document.createElement("li");
     card.className = "product-card";
 
     const artwork = document.createElement("div");
@@ -192,7 +196,7 @@ function renderProducts() {
 
     const name = document.createElement("h3");
     name.className = "product-name";
-    name.textContent = product.name;
+    name.textContent = String(product.name ?? "");
 
     if (product.description) {
       const desc = document.createElement("p");
@@ -211,8 +215,8 @@ function renderProducts() {
     const addButton = document.createElement("button");
     addButton.className = "add-to-cart";
     addButton.type = "button";
-    addButton.textContent = "+";
-    addButton.setAttribute("aria-label", `${product.name} 장바구니에 담기`);
+    addButton.textContent = `${String(product.name ?? "상품")} 담기`;
+    addButton.setAttribute("aria-label", `${String(product.name ?? "상품")} 담기`);
     addButton.addEventListener("click", () => addToCart(product));
 
     info.append(details, addButton);
@@ -292,17 +296,28 @@ mobileMenuBtn.addEventListener("click", () => {
 /* 4. 초기 데이터 로드 */
 renderCart();
 
-try {
-  const response = await fetch("./products.json");
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  const products = await response.json();
-  if (!Array.isArray(products)) throw new Error("데이터 형식 오류");
-  allProducts = products;
-  renderProducts();
-} catch (error) {
-  console.error(error);
-  const message = document.createElement("p");
-  message.className = "error-message";
-  message.textContent = "상품을 불러오지 못했어요. 잠시 후 다시 확인해 주세요.";
-  productList.replaceChildren(message);
+async function loadProducts() {
+  try {
+    const response = await fetch("./products.json");
+    if (!response.ok) {
+      messageEl.textContent = `상품 데이터를 불러오지 못했습니다. (HTTP ${response.status})`;
+      return;
+    }
+
+    const products = await response.json();
+    if (!Array.isArray(products)) {
+      messageEl.textContent = "상품 데이터 형식이 올바르지 않습니다.";
+      return;
+    }
+
+    allProducts = products.filter(
+      (product) => Number.isSafeInteger(product?.price) && product.price >= 0,
+    );
+    renderProducts();
+  } catch (error) {
+    console.error(error);
+    messageEl.textContent = "상품 데이터를 불러오지 못했습니다.";
+  }
 }
+
+await loadProducts();
