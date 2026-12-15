@@ -966,6 +966,63 @@ button {
   font-size: 13.5px;
 }
 
+.cart-section {
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hairline);
+}
+
+.cart-section h2 {
+  margin: 0 0 18px;
+  font-size: 22px;
+  letter-spacing: -0.025em;
+}
+
+#cart {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#cart .cart-empty {
+  margin: 0;
+  padding: 18px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+}
+
+#cart .cart-item {
+  box-shadow: var(--shadow-sm);
+}
+
+.cart-item label {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.cart-item input[type="number"] {
+  width: 72px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+#summary {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--soft-bg);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
 .cart-item {
   display: flex;
   align-items: center;
@@ -1004,6 +1061,17 @@ button {
   display: flex;
   align-items: center;
   gap: 6px;
+}
+
+#cart-drawer .cart-item {
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+#cart-drawer .qty-controls {
+  width: 100%;
+  justify-content: flex-end;
+  flex-wrap: wrap;
 }
 
 .qty-btn {

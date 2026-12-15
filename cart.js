@@ -1,5 +1,43 @@
-const MAX_QUANTITY = 99;
+export const MIN_QTY = 1;
+export const MAX_QTY = 99;
 const numberFormat = new Intl.NumberFormat("ko-KR");
+
+export function isValidQuantity(qty) {
+  return Number.isInteger(qty) && qty >= MIN_QTY && qty <= MAX_QTY;
+}
+
+function assertValidQuantity(qty) {
+  if (!isValidQuantity(qty)) {
+    throw new RangeError(`허용되지 않는 수량: ${qty}`);
+  }
+}
+
+export function addItem(cart, productId, qty = 1) {
+  assertValidQuantity(qty);
+
+  const existing = cart.find((item) => item.productId === productId);
+  const nextQuantity = (existing?.quantity ?? 0) + qty;
+  assertValidQuantity(nextQuantity);
+
+  if (!existing) {
+    return [...cart, { productId, quantity: qty }];
+  }
+
+  return cart.map((item) =>
+    item.productId === productId ? { productId, quantity: nextQuantity } : item,
+  );
+}
+
+export function setQuantity(cart, productId, qty) {
+  assertValidQuantity(qty);
+  return cart.map((item) =>
+    item.productId === productId ? { productId, quantity: qty } : item,
+  );
+}
+
+export function removeItem(cart, productId) {
+  return cart.filter((item) => item.productId !== productId);
+}
 
 export function formatWon(amount) {
   if (!Number.isSafeInteger(amount) || amount < 0) {
@@ -38,13 +76,13 @@ export function normalizeCart(items) {
       throw new TypeError("장바구니 상품 정보가 올바르지 않습니다.");
     }
 
-    return { ...item, qty: Math.min(item.qty, MAX_QUANTITY) };
+    return { ...item, qty: Math.min(item.qty, MAX_QTY) };
   });
 }
 
 export function addCartItem(items, product) {
   const existing = items.find((item) => item.id === product.id);
-  if (existing?.qty >= MAX_QUANTITY) {
+  if (existing?.qty >= MAX_QTY) {
     return { items, changed: false };
   }
 
@@ -69,7 +107,7 @@ export function updateCartItemQuantity(items, id, delta) {
   }
 
   const existing = items.find((item) => item.id === id);
-  if (!existing || (delta === 1 && existing.qty >= MAX_QUANTITY)) {
+  if (!existing || (delta === 1 && existing.qty >= MAX_QTY)) {
     return { items, changed: false };
   }
 
