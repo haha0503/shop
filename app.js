@@ -7,6 +7,7 @@ import {
   normalizeCart,
   updateCartItemQuantity,
 } from "./cart.js";
+import { filterProducts } from "./search.js";
 
 const productList = document.querySelector("#products");
 const messageEl = document.querySelector("#message");
@@ -147,16 +148,10 @@ document.querySelector("#checkout-btn").addEventListener("click", () => {
 
 /* 2. 검색 및 카테고리 필터 연동 */
 function renderProducts() {
-  const filtered = allProducts.filter((product) => {
-    const matchCategory = activeCategory === "전체" || product.category === activeCategory;
-    const keyword = searchQuery.trim().toLowerCase();
-    const matchKeyword =
-      !keyword ||
-      String(product.name ?? "").toLowerCase().includes(keyword) ||
-      String(product.description ?? "").toLowerCase().includes(keyword) ||
-      String(product.category ?? "").toLowerCase().includes(keyword);
-    return matchCategory && matchKeyword;
-  });
+  const searchedProducts = filterProducts(allProducts, searchQuery);
+  const filtered = searchedProducts.filter(
+    (product) => activeCategory === "전체" || product.category === activeCategory,
+  );
 
   productList.replaceChildren();
 
@@ -166,7 +161,7 @@ function renderProducts() {
   }
 
   if (filtered.length === 0) {
-    messageEl.textContent = "검색 조건에 맞는 물건이 없어요.";
+    messageEl.textContent = "검색 결과가 없습니다. 검색 초기화를 눌러 전체 상품을 보세요.";
     return;
   }
 
@@ -245,7 +240,8 @@ document.querySelectorAll(".mega-card").forEach((link) => {
 });
 
 const globalSearchInput = document.querySelector("#global-search-input");
-const productSearchInput = document.querySelector("#product-search-input");
+const productSearchInput = document.querySelector("#search");
+const resetSearchButton = document.querySelector("#reset");
 const searchBarPanel = document.querySelector("#search-bar-panel");
 
 function syncSearch(value) {
@@ -257,6 +253,17 @@ function syncSearch(value) {
 
 globalSearchInput.addEventListener("input", (e) => syncSearch(e.target.value));
 productSearchInput.addEventListener("input", (e) => syncSearch(e.target.value));
+resetSearchButton.addEventListener("click", () => {
+  searchQuery = "";
+  globalSearchInput.value = "";
+  productSearchInput.value = "";
+  activeCategory = "전체";
+  document.querySelectorAll(".pill").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.category === activeCategory);
+  });
+  messageEl.textContent = "";
+  renderProducts();
+});
 
 document.querySelector("#search-open-btn").addEventListener("click", () => {
   searchBarPanel.hidden = false;
