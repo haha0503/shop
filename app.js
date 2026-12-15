@@ -274,17 +274,26 @@ document.querySelector("#search-close-btn").addEventListener("click", () => {
   searchBarPanel.hidden = true;
 });
 
-/* 3. 넘어가는 표시(슬라이더) & 모바일 내비게이션 */
-const slides = document.querySelectorAll(".slide-card");
+/* 3. 히어로 배경 무드 전환 & 모바일 내비게이션 */
+const bgLayers = document.querySelectorAll(".hero-bg-layer");
 const dots = document.querySelectorAll(".dot");
 const slideCounter = document.querySelector("#slide-counter");
+const moodLabel = document.querySelector("#mood-label");
+const moodCaptions = [
+  "아침의 온기를 담은 블루 세라믹 머그",
+  "가방 속 단정한 여백, 데일리 코튼 파우치",
+  "스쳐 가는 생각을 붙잡는 바람결 무지 노트",
+];
 let currentSlide = 0;
 
 function goToSlide(index) {
-  currentSlide = (index + slides.length) % slides.length;
-  slides.forEach((slide, i) => slide.classList.toggle("active", i === currentSlide));
+  currentSlide = (index + bgLayers.length) % bgLayers.length;
+  bgLayers.forEach((layer, i) => layer.classList.toggle("active", i === currentSlide));
   dots.forEach((dot, i) => dot.classList.toggle("active", i === currentSlide));
-  slideCounter.textContent = `0${currentSlide + 1} / 0${slides.length}`;
+  slideCounter.textContent = `0${currentSlide + 1} / 0${bgLayers.length}`;
+  if (moodLabel) {
+    moodLabel.textContent = moodCaptions[currentSlide] || "";
+  }
 }
 
 document.querySelector("#prev-slide").addEventListener("click", () => goToSlide(currentSlide - 1));

@@ -10,7 +10,7 @@
     <script type="module" src="./app.js"></script>
   </head>
   <body class="seamless-canvas">
-    <!-- 상단 헤더: 얇은 헤어라인 하단 경계 -->
+    <!-- 상단 헤더 -->
     <header class="site-header">
       <div class="header-inner">
         <a class="wordmark" href="#home" aria-label="바람상점 홈">바람상점<span>.</span></a>
@@ -88,81 +88,46 @@
     </header>
 
     <main id="home">
-      <!-- 히어로: 에디토리얼 2단 구조 + 비주얼/텍스트 분리형 쇼케이스 -->
-      <section class="hero-section">
-        <div class="container">
-          <div class="hero-frame">
-            <span class="corner-mark top-left" aria-hidden="true">+</span>
-            <span class="corner-mark top-right" aria-hidden="true">+</span>
-            <span class="corner-mark bottom-left" aria-hidden="true">+</span>
-            <span class="corner-mark bottom-right" aria-hidden="true">+</span>
+      <!-- 히어로: 오른쪽 카드 없이 배경 이미지가 은은하게 전환되는 풀 캔버스 구조 -->
+      <section class="hero-section" id="story-showcase" aria-roledescription="carousel" aria-label="추천 큐레이션">
+        <!-- 배경 비주얼 레이어 3장 -->
+        <div class="hero-bg-stage" aria-hidden="true">
+          <div class="hero-bg-layer gradient-1 active"></div>
+          <div class="hero-bg-layer gradient-2"></div>
+          <div class="hero-bg-layer gradient-3"></div>
+        </div>
 
-            <div class="hero-top">
-              <div class="hero-copy">
-                <p class="eyebrow">A LITTLE BREEZE FOR YOUR DAY</p>
-                <h1>매일의 작은 순간을<br />다정하게 채워 줄 물건.</h1>
-                <p class="hero-description">
-                  서두르지 않고 천천히 머물다 가는 하루를 위하여,<br />
-                  오래 곁에 두고 싶은 사물들을 고릅니다.
-                </p>
-                <div class="hero-cta-group">
-                  <a class="btn-primary" href="#product-section">오늘의 물건 보기</a>
-                  <a class="btn-secondary" href="#about">상점 이야기</a>
-                </div>
-                <div class="hero-meta-strip">
-                  <span>01 TABLEWARE</span>
-                  <span>·</span>
-                  <span>02 FABRIC</span>
-                  <span>·</span>
-                  <span>03 STATIONERY</span>
-                </div>
-              </div>
+        <div class="container hero-container">
+          <div class="hero-copy">
+            <p class="eyebrow">A LITTLE BREEZE FOR YOUR DAY</p>
+            <h1>매일의 작은 순간을<br />다정하게 채워 줄 물건.</h1>
+            <p class="hero-description">
+              서두르지 않고 천천히 머물다 가는 하루를 위하여,<br />
+              오래 곁에 두고 싶은 사물들을 고릅니다.
+            </p>
+            <div class="hero-cta-group">
+              <a class="btn-primary" href="#product-section">오늘의 물건 보기</a>
+              <a class="btn-secondary" href="#about">상점 이야기</a>
+            </div>
+          </div>
 
-              <!-- 비주얼과 텍스트가 깔끔하게 분리된 하이라이트 쇼케이스 -->
-              <div class="showcase-slider" id="story-showcase" aria-roledescription="carousel" aria-label="추천 큐레이션">
-                <div class="slider-track" id="slider-track">
-                  <article class="slide-card active">
-                    <div class="slide-visual gradient-1">
-                      <span class="slide-badge">CURATION 01</span>
-                    </div>
-                    <div class="slide-caption">
-                      <h3>아침의 온기를 담은 블루 세라믹 머그</h3>
-                      <p>차분한 색감과 손에 감기는 부드러운 곡선</p>
-                    </div>
-                  </article>
-                  <article class="slide-card">
-                    <div class="slide-visual gradient-2">
-                      <span class="slide-badge">CURATION 02</span>
-                    </div>
-                    <div class="slide-caption">
-                      <h3>가방 속 단정한 여백, 데일리 코튼 파우치</h3>
-                      <p>매일 들고 다니는 작은 물건들의 제자리</p>
-                    </div>
-                  </article>
-                  <article class="slide-card">
-                    <div class="slide-visual gradient-3">
-                      <span class="slide-badge">CURATION 03</span>
-                    </div>
-                    <div class="slide-caption">
-                      <h3>스쳐 가는 생각을 붙잡는 바람결 무지 노트</h3>
-                      <p>부담 없이 펼치고 기록하는 180도 제본</p>
-                    </div>
-                  </article>
-                </div>
+          <!-- 하단 미니멀 컨트롤: 동그라미 3개 + 은은한 한 줄 무드 캡션 -->
+          <div class="hero-bottom-bar">
+            <div class="slider-dots" id="slider-dots" role="tablist" aria-label="배경 무드 선택">
+              <button type="button" class="dot active" data-index="0" aria-label="1번 무드"></button>
+              <button type="button" class="dot" data-index="1" aria-label="2번 무드"></button>
+              <button type="button" class="dot" data-index="2" aria-label="3번 무드"></button>
+            </div>
 
-                <div class="slider-controls">
-                  <div class="slider-dots" id="slider-dots" role="tablist" aria-label="슬라이드 선택">
-                    <button type="button" class="dot active" data-index="0" aria-label="1번 슬라이드"></button>
-                    <button type="button" class="dot" data-index="1" aria-label="2번 슬라이드"></button>
-                    <button type="button" class="dot" data-index="2" aria-label="3번 슬라이드"></button>
-                  </div>
-                  <div class="slider-nav">
-                    <span class="slide-counter" id="slide-counter">01 / 03</span>
-                    <button type="button" class="arrow-btn" id="prev-slide" aria-label="이전 슬라이드">←</button>
-                    <button type="button" class="arrow-btn" id="next-slide" aria-label="다음 슬라이드">→</button>
-                  </div>
-                </div>
-              </div>
+            <div class="hero-mood-meta">
+              <span class="slide-counter" id="slide-counter">01 / 03</span>
+              <span class="mood-divider" aria-hidden="true">·</span>
+              <span class="mood-label" id="mood-label">아침의 온기를 담은 블루 세라믹 머그</span>
+            </div>
+
+            <div class="slider-nav">
+              <button type="button" class="arrow-btn" id="prev-slide" aria-label="이전 배경">←</button>
+              <button type="button" class="arrow-btn" id="next-slide" aria-label="다음 배경">→</button>
             </div>
           </div>
         </div>
@@ -186,15 +151,17 @@
             <div class="side-content-col">
               <div class="content-toolbar">
                 <p class="side-subnote">오래 곁에 두고 싶은 사물들을 고릅니다.</p>
-                <div class="inline-search">
-                  <input
-                    type="search"
-                    id="search"
-                    placeholder="상품 검색..."
-                    aria-label="상품 목록 내 검색"
-                  />
+                <div class="toolbar-controls">
+                  <div class="inline-search">
+                    <input
+                      type="search"
+                      id="search"
+                      placeholder="상품 검색..."
+                      aria-label="상품 목록 내 검색"
+                    />
+                  </div>
+                  <button type="button" id="reset" class="btn-secondary btn-compact">검색 초기화</button>
                 </div>
-                <button type="button" id="reset" class="btn-secondary">검색 초기화</button>
               </div>
 
               <p id="message" class="product-message" role="status"></p>
@@ -204,7 +171,7 @@
         </div>
       </section>
 
-      <!-- 상점/회사 소개 섹션: 헤어라인 에디토리얼 2단 구조 -->
+      <!-- 상점/회사 소개 섹션 -->
       <section class="about-section" id="about" aria-labelledby="about-title">
         <div class="container">
           <div class="about-header">
