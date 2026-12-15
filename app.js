@@ -4,6 +4,7 @@ import {
   normalizeCart,
   removeItem,
   setQuantity,
+  summarize,
 } from "./cart.js";
 import { filterProducts } from "./search.js";
 
@@ -141,7 +142,13 @@ function renderCart() {
 
   cartCountEl.textContent = String(totalQty);
   drawerCountLabel.textContent = `(${totalQty})`;
-  cartSummary.textContent = "합계 계산은 아직 하지 않습니다.";
+  try {
+    const { subtotal, shipping, payable } = summarize(state.cart, allProducts);
+    cartSummary.textContent = `소계 ${formatWon(subtotal)} · 배송비 ${formatWon(shipping)} · 합계 ${formatWon(payable)}`;
+  } catch (error) {
+    console.error("장바구니 합계를 계산하지 못했습니다.", error);
+    cartSummary.textContent = "상품 정보를 확인할 수 없어 합계를 계산하지 못했습니다.";
+  }
   renderCartItems(cartList, "li");
   renderCartItems(cartItemsContainer, "div");
 }
@@ -340,8 +347,6 @@ mobileMenuBtn.addEventListener("click", () => {
 });
 
 /* 4. 초기 데이터 로드 */
-renderCart();
-
 async function loadProducts() {
   try {
     const response = await fetch("./products.json");
@@ -367,3 +372,4 @@ async function loadProducts() {
 }
 
 await loadProducts();
+renderCart();
