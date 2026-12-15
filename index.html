@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#F5F7FA" />
     <meta name="description" content="일상에 기분 좋은 바람을 더하는 바람상점" />
     <title>바람상점 | 매일 곁에 두고 싶은 것들</title>
     <link rel="stylesheet" href="./style.css" />
@@ -88,10 +88,10 @@
     </header>
 
     <main id="home">
-      <!-- 히어로: 오른쪽 카드 없이 배경 이미지가 은은하게 전환되는 풀 캔버스 구조 -->
+      <!-- 히어로: 쿨화이트 · 도트 매트릭스 · 은은한 블루 무드 전환 -->
       <section class="hero-section" id="story-showcase" aria-roledescription="carousel" aria-label="추천 큐레이션">
-        <!-- 배경 비주얼 레이어 3장 -->
         <div class="hero-bg-stage" aria-hidden="true">
+          <div class="hero-dot-matrix"></div>
           <div class="hero-bg-layer gradient-1 active"></div>
           <div class="hero-bg-layer gradient-2"></div>
           <div class="hero-bg-layer gradient-3"></div>
@@ -111,18 +111,20 @@
             </div>
           </div>
 
-          <!-- 하단 미니멀 컨트롤: 동그라미 3개 + 은은한 한 줄 무드 캡션 -->
+          <!-- 하단 프로스티드 글래스 플로팅 컨트롤 독 -->
           <div class="hero-bottom-bar">
-            <div class="slider-dots" id="slider-dots" role="tablist" aria-label="배경 무드 선택">
-              <button type="button" class="dot active" data-index="0" aria-label="1번 무드"></button>
-              <button type="button" class="dot" data-index="1" aria-label="2번 무드"></button>
-              <button type="button" class="dot" data-index="2" aria-label="3번 무드"></button>
-            </div>
+            <div class="floating-dock">
+              <div class="slider-dots" id="slider-dots" role="tablist" aria-label="배경 무드 선택">
+                <button type="button" class="dot active" data-index="0" aria-label="1번 무드"></button>
+                <button type="button" class="dot" data-index="1" aria-label="2번 무드"></button>
+                <button type="button" class="dot" data-index="2" aria-label="3번 무드"></button>
+              </div>
 
-            <div class="hero-mood-meta">
-              <span class="slide-counter" id="slide-counter">01 / 03</span>
-              <span class="mood-divider" aria-hidden="true">·</span>
-              <span class="mood-label" id="mood-label">아침의 온기를 담은 블루 세라믹 머그</span>
+              <div class="hero-mood-meta">
+                <span class="slide-counter" id="slide-counter">01 / 03</span>
+                <span class="mood-divider" aria-hidden="true">·</span>
+                <span class="mood-label" id="mood-label">아침의 온기를 담은 블루 세라믹 머그</span>
+              </div>
             </div>
 
             <div class="slider-nav">
@@ -133,107 +135,90 @@
         </div>
       </section>
 
-      <!-- 상품 섹션: 왼쪽 세로 카테고리 레일 + 오른쪽 상품 그리드 -->
+      <!-- 상품 섹션 -->
       <section class="products-section" id="product-section" aria-labelledby="products-title">
         <div class="container">
-          <div class="side-layout">
-            <aside class="side-category-rail" aria-label="카테고리 목록">
-              <p class="eyebrow">CATEGORIES</p>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">CURATED OBJECTS</p>
               <h2 id="products-title">오늘의 물건</h2>
-              <div class="category-pills vertical-categories" id="category-pills" role="tablist" aria-label="카테고리 필터">
-                <button type="button" class="pill active" data-category="전체">전체 물건</button>
-                <button type="button" class="pill" data-category="테이블웨어">테이블웨어</button>
-                <button type="button" class="pill" data-category="패브릭">패브릭</button>
-                <button type="button" class="pill" data-category="문구">문구</button>
+            </div>
+
+            <div class="toolbar-controls">
+              <div class="inline-search">
+                <input
+                  type="search"
+                  id="search"
+                  placeholder="상품 검색..."
+                  aria-label="상품 목록 내 검색"
+                />
               </div>
-            </aside>
-
-            <div class="side-content-col">
-              <div class="content-toolbar">
-                <p class="side-subnote">오래 곁에 두고 싶은 사물들을 고릅니다.</p>
-                <div class="toolbar-controls">
-                  <div class="inline-search">
-                    <input
-                      type="search"
-                      id="search"
-                      placeholder="상품 검색..."
-                      aria-label="상품 목록 내 검색"
-                    />
-                  </div>
-                  <button type="button" id="reset" class="btn-secondary btn-compact">검색 초기화</button>
-                </div>
-              </div>
-
-              <p id="message" class="product-message" role="status"></p>
-              <ul id="products" class="products"></ul>
-
-              <section class="cart-section" aria-labelledby="cart-title">
-                <h2 id="cart-title">장바구니</h2>
-                <ul id="cart" aria-live="polite"></ul>
-                <p id="summary">합계 계산은 아직 하지 않습니다.</p>
-              </section>
+              <button type="button" id="reset" class="btn-secondary btn-compact">초기화</button>
             </div>
           </div>
+
+          <div class="category-pills" id="category-pills" role="tablist" aria-label="카테고리 필터">
+            <button type="button" class="pill active" data-category="전체">전체 물건</button>
+            <button type="button" class="pill" data-category="테이블웨어">테이블웨어</button>
+            <button type="button" class="pill" data-category="패브릭">패브릭</button>
+            <button type="button" class="pill" data-category="문구">문구</button>
+          </div>
+
+          <p id="message" class="product-message" role="status"></p>
+          <ul id="products" class="products"></ul>
+
+          <section class="cart-section" aria-labelledby="cart-title">
+            <h2 id="cart-title">장바구니</h2>
+            <ul id="cart" aria-live="polite"></ul>
+            <p id="summary">합계 계산은 아직 하지 않습니다.</p>
+          </section>
         </div>
       </section>
 
-      <!-- 상점/회사 소개 섹션 -->
+      <!-- 상점 이야기 섹션: 마우스 커서에 반응하는 리더 카드 -->
       <section class="about-section" id="about" aria-labelledby="about-title">
         <div class="container">
           <div class="about-header">
             <span class="back-tag">FROM OUR LITTLE SHOP</span>
-            <h2 id="about-title">바람상점은 일상의 속도를 늦추는<br />작고 단단한 사물을 만듭니다</h2>
-            <div class="meta-chips">
-              <span>브랜드 스토리</span>
-              <span>•</span>
-              <span>2026 에디션</span>
-            </div>
+            <h2 id="about-title">일상의 속도를 늦추는<br />작고 단단한 사물을 만듭니다</h2>
           </div>
 
-          <div class="stat-cards">
-            <div class="stat-card">
-              <span class="stat-index">01 / SELECTION</span>
-              <strong>3가지</strong>
-              <span>계절마다 엄선한 시그니처 오브제</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-index">02 / CRAFT</span>
-              <strong>100%</strong>
-              <span>오래 곁에 두고 쓸 수 있는 소재와 마감</span>
-            </div>
-          </div>
-
-          <div class="about-editorial-grid">
-            <aside class="about-sidebar">
-              <div class="sidebar-block">
-                <h3>About 바람상점</h3>
-                <p>
-                  화려한 장식보다 매일 손이 가는 편안함을 우선합니다. 책상 위와 가방 속에서 조용히 제 몫을 다하는 물건을 소개합니다.
-                </p>
-              </div>
-              <div class="sidebar-block">
-                <h3>우리가 지키는 기준</h3>
-                <ul>
-                  <li>눈이 편안한 차분한 색감</li>
-                  <li>불필요한 포장을 줄인 단정한 구성</li>
-                  <li>매일 써도 질리지 않는 균형감</li>
-                </ul>
-              </div>
-            </aside>
-
-            <article class="about-body">
-              <div class="about-banner-card">
-                <span class="banner-kicker">BARAM SHOP PHILOSOPHY</span>
-                <p class="banner-quote">“당신의 오늘에 가벼운 바람이 머물기를.”</p>
-              </div>
-              <h3>어떻게 고르고 만드나요?</h3>
-              <p>
-                바람상점의 모든 물건은 ‘오늘 책상 위에 올려두었을 때 마음이 편안한가’라는 질문에서 출발합니다. 아침에 처음 쥐는 머그컵의 온도, 외출할 때 챙기는 파우치의 촉감, 문득 떠오른 생각을 적는 노트의 종이 질감까지 세심하게 살핍니다.
+          <div class="about-grid">
+            <article class="reader-focus-card" aria-label="바람상점 철학">
+              <p class="reader-line" tabindex="0">
+                서두르지 않고 천천히 머물다 가는 하루를 위해, 책상 위와 가방 속에서 조용히 제 몫을 다하는 물건을 고릅니다.
               </p>
-              <p>
-                익숙한 하루에 작은 설렘을 더하는 물건, 바람상점에서 천천히 둘러보고 나에게 맞는 사물을 골라 보세요.
+              <p class="reader-line is-default-active" tabindex="0">
+                바람상점의 모든 물건은 ‘오늘 책상 위에 올려두었을 때 마음이 편안한가’라는 질문에서 출발합니다.
+              </p>
+              <p class="reader-line" tabindex="0">
+                아침에 처음 쥐는 머그컵의 온도, 외출할 때 챙기는 파우치의 촉감, 문득 떠오른 생각을 적는 노트의 종이 질감까지 세심하게 살핍니다.
               </p>
             </article>
+
+            <div class="about-side-cards">
+              <div class="stat-cards">
+                <div class="stat-card">
+                  <span class="stat-index">01 / SELECTION</span>
+                  <strong>3가지</strong>
+                  <span>계절마다 엄선한 시그니처 오브제</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-index">02 / CRAFT</span>
+                  <strong>100%</strong>
+                  <span>오래 곁에 두고 쓸 수 있는 소재와 마감</span>
+                </div>
+              </div>
+
+              <div class="principles-card">
+                <h3>우리가 지키는 기준</h3>
+                <ul>
+                  <li>눈이 편안한 화이트 · 쿨그레이 · 스카이블루 색감</li>
+                  <li>불필요한 포장과 과한 장식을 덜어낸 단정한 형태</li>
+                  <li>매일 손이 가도 질리지 않는 균형감과 마감</li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </section>
