@@ -1,3 +1,5 @@
+import { loadCart, saveCart } from "./storage.js";
+
 const PRODUCTS = [
   {
     id: "P01",
@@ -34,7 +36,7 @@ const FAN_MOOD_LABELS = [
 let selectedCategory = "전체";
 let searchQuery = "";
 let currentFanIndex = 0;
-const cart = new Map();
+let cart = new Map();
 
 function formatPrice(value) {
   return `${Number(value).toLocaleString("ko-KR")}원`;
@@ -120,17 +122,28 @@ function addToCart(productId, qty = 1) {
   if (!product) return;
 
   const currentQty = cart.get(productId) || 0;
-  cart.set(productId, currentQty + qty);
-  renderCart();
+  update((nextCart) => nextCart.set(productId, currentQty + qty));
   showToast(`‘${product.name}’을(를) 장바구니에 담았습니다.`);
 }
 
 function updateCartQty(productId, nextQty) {
-  if (nextQty <= 0) {
-    cart.delete(productId);
-  } else {
-    cart.set(productId, nextQty);
-  }
+  update((nextCart) => {
+    if (nextQty <= 0) {
+      nextCart.delete(productId);
+    } else {
+      nextCart.set(productId, nextQty);
+    }
+  });
+}
+
+function update(change) {
+  const nextCart = new Map(cart);
+  change(nextCart);
+  saveCart(
+    localStorage,
+    Array.from(nextCart, ([productId, quantity]) => ({ productId, quantity })),
+  );
+  cart = nextCart;
   renderCart();
 }
 
@@ -275,8 +288,15 @@ function closeCartDrawer() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  const { cart: savedCart, warning } = loadCart(localStorage, PRODUCTS);
+  cart = new Map(savedCart.map(({ productId, quantity }) => [productId, quantity]));
+
   renderProducts();
   renderCart();
+  if (warning) {
+    const messageEl = document.getElementById("message");
+    if (messageEl) messageEl.textContent = warning;
+  }
   updateFanStage(0);
 
   // 카테고리 알약 버튼
@@ -414,8 +434,7 @@ document.addEventListener("DOMContentLoaded", () => {
       showToast("장바구니가 비어 있어요.");
       return;
     }
-    cart.clear();
-    renderCart();
+    update((nextCart) => nextCart.clear());
     closeCartDrawer();
     showToast("주문이 접수되었습니다. 감사합니다!");
   });
