@@ -1,4 +1,5 @@
 import { loadCart, saveCart } from "./storage.js";
+import { summarize, total } from "./cart.js";
 
 const PRODUCTS = [
   {
@@ -157,15 +158,12 @@ function renderCart() {
   const drawerCountEl = document.getElementById("drawer-count-label");
   const drawerTotalEl = document.querySelector(".cart-total-row strong");
 
-  let totalQty = 0;
-  let totalPrice = 0;
-
-  cart.forEach((qty, id) => {
-    const product = PRODUCTS.find((item) => item.id === id);
-    if (!product) return;
-    totalQty += qty;
-    totalPrice += product.price * qty;
-  });
+  const cartItems = Array.from(cart, ([productId, quantity]) => ({
+    productId,
+    quantity,
+  }));
+  const totalQty = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+  const { subtotal, shipping, payable } = summarize(cartItems, PRODUCTS);
 
   if (countBadgeEl) countBadgeEl.textContent = String(totalQty);
   if (drawerCountEl) drawerCountEl.textContent = `(${totalQty})`;
@@ -175,7 +173,7 @@ function renderCart() {
       inlineCartEl.innerHTML = `<li class="cart-empty">장바구니가 비어 있어요.</li>`;
     }
     if (summaryEl) {
-      summaryEl.textContent = "장바구니에 담긴 물건이 없습니다.";
+      summaryEl.textContent = "장바구니에 담긴 물건이 없습니다. 배송비 0원 · 30,000원 이상 무료배송";
     }
     if (drawerBodyEl) {
       drawerBodyEl.innerHTML = `<p class="cart-empty">장바구니가 비어 있어요.</p>`;
@@ -198,7 +196,7 @@ function renderCart() {
         <img src="${product.image}" alt="${product.name}" />
         <div class="cart-item-meta">
           <strong>${product.name}</strong>
-          <span>${formatPrice(product.price)} × ${qty}개 = ${formatPrice(product.price * qty)}</span>
+          <span>${formatPrice(product.price)} × ${qty}개 = ${formatPrice(total([{ price: product.price, qty }]))}</span>
         </div>
         <div class="qty-controls">
           <label for="qty-${product.id}">수량</label>
@@ -211,7 +209,7 @@ function renderCart() {
   }
 
   if (summaryEl) {
-    summaryEl.textContent = `총 ${totalQty}개 선택 · 합계 ${formatPrice(totalPrice)}`;
+    summaryEl.textContent = `총 ${totalQty}개 선택 · 소계 ${formatPrice(subtotal)} · 배송비 ${formatPrice(shipping)} · 합계 ${formatPrice(payable)} · 30,000원 이상 무료배송`;
   }
 
   if (drawerBodyEl) {
@@ -226,7 +224,7 @@ function renderCart() {
         <img src="${product.image}" alt="${product.name}" />
         <div class="cart-item-meta">
           <strong>${product.name}</strong>
-          <span>${formatPrice(product.price * qty)}</span>
+          <span>${formatPrice(total([{ price: product.price, qty }]))}</span>
         </div>
         <div class="qty-controls">
           <button type="button" class="qty-btn" data-dec-id="${product.id}" aria-label="수량 감소">-</button>
@@ -240,7 +238,7 @@ function renderCart() {
   }
 
   if (drawerTotalEl) {
-    drawerTotalEl.textContent = formatPrice(totalPrice);
+    drawerTotalEl.textContent = formatPrice(payable);
   }
 }
 
