@@ -71,9 +71,11 @@ function getFilteredProducts() {
 function renderProducts() {
   const listEl = document.getElementById("products");
   const msgEl = document.getElementById("message");
+  const countEl = document.getElementById("count");
   if (!listEl) return;
 
   const filtered = getFilteredProducts();
+  if (countEl) countEl.textContent = `상품 ${filtered.length}개`;
   listEl.innerHTML = "";
 
   if (filtered.length === 0) {
