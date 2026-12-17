@@ -397,7 +397,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const qtyInput = e.target.closest("[data-qty-id]");
     if (qtyInput) {
       const id = qtyInput.dataset.qtyId;
-      update((nextCart) => nextCart.set(id, parseInt(qtyInput.value, 10)));
+      const val = parseInt(qtyInput.value, 10);
+      updateCartQty(id, Number.isNaN(val) ? 1 : val);
     }
   });
 
