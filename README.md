@@ -74,15 +74,8 @@ npm.cmd test
 
 배포 주소: [https://haha0503.github.io/shop/](https://haha0503.github.io/shop/)
 
-현재 `.github/workflows/ci.yml`은 테스트가 성공하면 GitHub Pages에 배포합니다. 이 파일에는 Azure Static Web Apps 설정이 없습니다. 따라서 Azure 설정값은 다음과 같이 확인이 필요합니다.
-
-| Azure 설정 | 값 |
-|---|---|
-| `app_location` | 확인 필요 (Azure 설정 파일 없음) |
-| `output_location` | 확인 필요 (Azure 설정 파일 없음) |
-| `skip_app_build` | 확인 필요 (Azure 설정 파일 없음) |
-
-현재 GitHub Pages 배포 파일에서 배포 자료 경로는 `.`(저장소 맨 위 폴더)입니다.
+현재 `.github/workflows/ci.yml`은 테스트가 성공하면 GitHub Pages에 배포합니다. 
+GitHub Pages 배포 파일에서 배포 자료 경로는 `.`(저장소 맨 위 폴더)입니다.
 
 ## 장애 사례
 
